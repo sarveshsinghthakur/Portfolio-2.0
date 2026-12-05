@@ -36,9 +36,9 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
   "username": "sarvesh8882589477",
   "name": "Sarvesh Singh",
   "ranking": "156,593",
-  "solved": 587,
-  "totalSubmissions": 1028,
-  "easy": 266,
+  "solved": 588,
+  "totalSubmissions": 1029,
+  "easy": 267,
   "medium": 285,
   "hard": 36,
   "totalBadges": 7,
@@ -50,7 +50,7 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
   "languages": [
     {
       "name": "Python3",
-      "solved": 482
+      "solved": 483
     },
     {
       "name": "C++",
@@ -72,7 +72,7 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
     },
     {
       "name": "String",
-      "solved": 142
+      "solved": 143
     },
     {
       "name": "Hash Table",
@@ -87,6 +87,6 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
       "solved": 79
     }
   ],
-  "lastSyncedIso": "2026-12-05T16:12:43.658Z",
-  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 5, 2026, 4:12 PM UTC"
+  "lastSyncedIso": "2026-12-05T22:57:51.915Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 5, 2026, 10:57 PM UTC"
 };
