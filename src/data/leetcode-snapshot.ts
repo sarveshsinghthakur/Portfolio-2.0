@@ -87,6 +87,6 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
       "solved": 79
     }
   ],
-  "lastSyncedIso": "2026-12-20T11:56:44.221Z",
-  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 20, 2026, 11:56 AM UTC"
+  "lastSyncedIso": "2026-12-20T17:08:18.857Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 20, 2026, 5:08 PM UTC"
 };
