@@ -90,12 +90,26 @@ back to the classic snapshot in `portfolio.json`.
 The output in `dist/` is fully static (HTML, JS glue, WASM, CSS, assets, PDFs,
 `robots.txt`, `_redirects`). Deploy it to any static host with SPA fallback:
 
-- **Netlify**: build command `trunk build --release`, publish directory `dist`.
-  `public/_redirects` (`/* /index.html 200`) is copied to `dist/_redirects`,
-  so client routes such as `/blog` load the app correctly.
+- **Netlify** (production: <https://sarveshsingh09.netlify.app>): configured by
+  `netlify.toml` at the repo root — build command `bash scripts/netlify-build.sh`,
+  publish directory `dist`. The build script installs Rust stable and the
+  `wasm32-unknown-unknown` target if missing, installs the **pinned Trunk
+  0.22.3**, runs `trunk build --release` and fails the build if
+  `dist/index.html` is not produced. The site is Git-connected to this
+  repository and builds automatically on pushes to `main`; pull requests get a
+  Deploy Preview. `netlify.toml` also declares the SPA fallback
+  (`/* → /index.html 200`), immutable cache headers for the content-hashed
+  `.wasm`/`.js`/`.css`, and `public/_redirects` is copied into `dist/` as a
+  second fallback.
 - **Other hosts**: serve `dist/` and rewrite unknown non-asset paths to
   `index.html`. Client routing maps `/` to Home, `/blog` to Blog, and every
   other path to the 404 page.
+
+Local one-shot production build (same steps as Netlify):
+
+```sh
+bash scripts/netlify-build.sh   # or: trunk build --release
+```
 
 ## Features
 

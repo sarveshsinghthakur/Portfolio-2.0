@@ -2,6 +2,11 @@
 
 Source of truth for migration state.
 
+**STATUS: COMPLETE** — merged to `main` (`34ee308`, PR #3) and live in
+production at <https://sarveshsingh09.netlify.app> (Netlify deploy `6b33f0bd`,
+state `ready`). Previous production version preserved at tag
+`backup/pre-rust-migration` (`f7b00d8`).
+
 ## Phase 1 — Repository audit (done)
 
 - Original entry: `src/main.tsx` mounts `src/App.tsx` (the "Series" cinematic edition).
@@ -146,3 +151,106 @@ portable (`channel = "stable"` + wasm target).
 - wasm-opt size pass is off (see Phase 6).
 - Real-device/Safari/Firefox feel: cursor, magnetic/tilt, pinned horizontal
   scroll, mobile menu interaction, intro reel timing, reduced-motion visuals.
+
+## Phase 8 — Netlify build configuration (done)
+
+- [x] `netlify.toml` (root): `command = "bash scripts/netlify-build.sh"`,
+      `publish = "dist"`, SPA fallback `/* → /index.html 200`, immutable cache
+      headers for hashed `.wasm`/`.js`/`.css`, `nosniff` + referrer headers.
+- [x] `scripts/netlify-build.sh`: `set -euo pipefail`; installs Rust stable
+      (rustup, minimal profile) when missing; `rustup target add
+      wasm32-unknown-unknown`; installs **pinned Trunk 0.22.3** from the
+      GitHub release tarball with a `cargo install trunk --version 0.22.3
+      --locked` fallback; runs `trunk build --release`; asserts
+      `dist/index.html` exists; non-zero exit on any failure. LF line endings,
+      `bash -n` clean.
+- [x] `Trunk.toml` pins `dist` as the output directory; `index.html`
+      `copy-file`/`copy-dir` hooks bring PDFs, `assets/`, favicon, robots.txt,
+      `placeholder.svg` and `_redirects` into the deploy.
+- [x] No Next.js/Vite/npm build config remains (verified: no `package.json`,
+      no `vite.config.*`, no `tsconfig.*` tracked).
+
+## Phase 9 — Local verification (done, re-run after Netlify config)
+
+- [x] `cargo check --target wasm32-unknown-unknown` — passes (exit 0).
+- [x] `trunk build --release` — passes (exit 0), `dist/` regenerated.
+- [x] HTTP smoke test (SPA-fallback server, 13 endpoints): `/`, `/blog`,
+      unknown route, JS glue, WASM (1 130 190 B), CSS, both resume PDFs,
+      `assets/me.jpeg`, favicon, robots.txt, `_redirects`, placeholder — all
+      **200**; `/blog` and unknown paths return `index.html`.
+- [x] Credential scan over the staged diff (Netlify token, GitHub tokens,
+      private keys, `sk-` patterns) — **no matches**.
+
+## Phase 10 — GitHub (done)
+
+- Local repo initialized (was not a git repo), remote `origin` =
+  `https://github.com/sarveshsinghthakur/Portfolio-2.0.git`, fetched with
+  `--prune`; `gh` CLI already authenticated as `sarveshsinghthakur`
+  (`repo` + `workflow` scopes) and configured as the git credential helper.
+- Remote audit via Composio MCP: owner `sarveshsinghthakur`, repo
+  `Portfolio-2.0`, default branch `main`, admin + push permissions, 3 branches
+  (`main`, 2 stale `*-patch-*` branches left untouched), latest commit
+  `f7b00d8` (hourly LeetCode bot).
+- Backup tag **`backup/pre-rust-migration` → `f7b00d8`** created locally and
+  pushed — the previous production React build stays recoverable.
+- Migration branch **`rust-migration`** created from `origin/main`, whole
+  tree staged in one commit (189 added / 115 deleted / 4 modified, 309 files),
+  `scripts/netlify-build.sh` marked executable, commit `cb82372`.
+- Pushed `rust-migration` + tag. **PR #3**
+  (`feat: migrate portfolio frontend to Rust and WebAssembly`) created via
+  Composio MCP against `main` — 1 commit, 309 files, `mergeable: clean`.
+- PR #3 **merged** (merge commit `34ee308`); `rust-migration` is an ancestor
+  of `main`. No force pushes, no destructive git commands were used.
+
+## Phase 11 — Netlify discovery, preview, production (done)
+
+Site discovery from the account (9 sites; portfolio identified by matching the
+GitHub `homepage` field, **not guessed**):
+
+| Field | Value |
+|---|---|
+| Site name | `sarveshsingh09` |
+| Site ID | `623d6e71-6816-4a52-bd93-0ee8ea088777` |
+| Production URL | <https://sarveshsingh09.netlify.app> |
+| Custom domains | none (default `*.netlify.app` only) |
+| Git connection | `sarveshsinghthakur/Portfolio-2.0`, branch `main`, provider `github` |
+| Previous build command | `bun run build` (UI) → superseded by repo `netlify.toml` |
+| Previous publish dir | `dist` (unchanged) |
+| Env vars | none |
+| Previous deploys | last 15 all `ready`, each traceable to a LeetCode bot commit |
+
+Site ID, domain, Git connection and settings were left untouched — no site was
+created, deleted or re-connected.
+
+- [x] **Deploy Preview**: PR #3 triggered `deploy-preview-3` automatically
+      (`6b33ed6b…`, commit `cb82372`) → state **ready**. The presence of
+      `portfolio-*.wasm` in the preview proves `netlify.toml` overrode the UI
+      `bun run build` command.
+- [x] Preview checks: `/`, `/blog`, unknown route, both PDFs, `assets/me.jpeg`,
+      favicon, robots, placeholder and the hashed CSS/JS/WASM all **200**;
+      headless Chrome (1440×900) rendered the Leptos app (`.app`, opening
+      beats, portrait, PLAY, SKIP INTRO) with **no console errors** — only a
+      benign Chrome INFO about `integrity` on preload.
+- [x] **Production**: merge to `main` triggered deploy `6b33f0bd…` at commit
+      `34ee308` → state **ready**. <https://sarveshsingh09.netlify.app> now
+      serves the WASM build (`portfolio-34669cf4…_bg.wasm`,
+      `portfolio-c9655a7d…js`, `main-f2f292…css`), `/blog` + unknown routes
+      fall back to `index.html`, PDFs/images/favicon/robots all 200, **no
+      legacy React bundle markers** in the HTML, headless Chrome render clean.
+- [x] Previous production deploy remains on the Netlify deploy list and the
+      `backup/pre-rust-migration` tag restores the old source — rollback path
+      verified.
+
+## Phase 12 — Cleanup (done)
+
+- [x] No React/TypeScript/Vite/Node rendering code remains; remaining
+      `react`/`vite`/`typescript` string matches are content (skill labels,
+      icon names) or this log.
+- [x] `.github/workflows/update-leetcode.yml` runs the Rust updater against
+      `src/data/leetcode.json` hourly; automation preserved and still active.
+- [x] `README.md` documents the Rust/Trunk workflow, the Netlify build script
+      and the production URL.
+- [x] Backup branch/tag retained; `rust-migration` retained.
+- [ ] Repo hygiene note: `tools/bin/trunk.exe` (~32 MB, vendored Windows Trunk
+      build used by the local MSVC-host workflow) is tracked. Harmless but
+      optional to drop if smaller clones are wanted.
