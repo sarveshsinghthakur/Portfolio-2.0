@@ -1,11 +1,13 @@
 //! Browser animation helpers. Everything here updates the DOM directly so the
 //! Leptos reactive graph never re-renders on pointer or scroll frames.
 
+pub mod constellation;
 pub mod cursor;
 pub mod parallax;
 pub mod particles;
 pub mod scroll;
 pub mod transitions;
+pub mod webgl;
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;

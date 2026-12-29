@@ -71,7 +71,7 @@ pub fn LeetCode() -> impl IntoView {
                             <div class="lc-ring" style=ring_style>
                                 <div class="lc-ring-inner"></div>
                                 <div class="lc-ring-text">
-                                    <p class="lc-ring-value">{lc.solved}</p>
+                                    <p class="lc-ring-value" data-count=lc.solved>{lc.solved}</p>
                                     <p class="lc-ring-label">"Solved"</p>
                                 </div>
                             </div>
@@ -87,15 +87,15 @@ pub fn LeetCode() -> impl IntoView {
                     <article class="lc-diffs reveal">
                         <div class="lc-diff">
                             <p class="lc-diff-label">"Easy"</p>
-                            <p class="lc-diff-value lc-easy">{lc.easy}</p>
+                            <p class="lc-diff-value lc-easy" data-count=lc.easy>{lc.easy}</p>
                         </div>
                         <div class="lc-diff">
                             <p class="lc-diff-label">"Medium"</p>
-                            <p class="lc-diff-value lc-medium">{lc.medium}</p>
+                            <p class="lc-diff-value lc-medium" data-count=lc.medium>{lc.medium}</p>
                         </div>
                         <div class="lc-diff">
                             <p class="lc-diff-label">"Hard"</p>
-                            <p class="lc-diff-value lc-hard">{lc.hard}</p>
+                            <p class="lc-diff-value lc-hard" data-count=lc.hard>{lc.hard}</p>
                         </div>
                     </article>
                 </div>
@@ -106,7 +106,7 @@ pub fn LeetCode() -> impl IntoView {
                             <span class="lc-icon"><Icon name="badge-check"/></span>
                             <div>
                                 <p class="lc-card-kicker">"Badges"</p>
-                                <p class="lc-card-title">{lc.total_badges}</p>
+                                <p class="lc-card-title" data-count=lc.total_badges>{lc.total_badges}</p>
                             </div>
                         </div>
                         <div class="lc-badge-box">

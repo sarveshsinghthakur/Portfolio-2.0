@@ -1,10 +1,12 @@
-use crate::animations::{cursor, parallax, scroll, set_timeout, window};
+use crate::animations::{cursor, parallax, scroll, set_timeout, transitions, window};
+use crate::components::command_palette::CommandPalette;
 use crate::components::opening_sequence::OpeningSequence;
 use crate::components::play_intro::PlayIntro;
 use crate::components::profile_selector::ProfileSelector;
 use crate::components::project_modal::ProjectModal;
 use crate::components::resume_modal::ResumeModal;
 use crate::data::{series, viewer_profile, PROFILE_STORAGE_KEY};
+use crate::icons::Icon;
 use crate::pages::{blog::Blog, home::Home, not_found::NotFound};
 use leptos::prelude::*;
 
@@ -24,6 +26,7 @@ pub struct AppState {
     pub playing: RwSignal<bool>,
     pub project: RwSignal<Option<usize>>,
     pub resume_open: RwSignal<bool>,
+    pub palette: RwSignal<bool>,
     pub toast: RwSignal<Option<String>>,
 }
 
@@ -38,6 +41,7 @@ impl AppState {
             playing: RwSignal::new(false),
             project: RwSignal::new(None),
             resume_open: RwSignal::new(false),
+            palette: RwSignal::new(false),
             toast: RwSignal::new(None),
         }
     }
@@ -80,13 +84,15 @@ pub fn pick_profile(state: AppState, id: String) {
 pub fn App() -> impl IntoView {
     let state = AppState::new();
 
-    // Global pointer effects are installed once and cleaned up on unmount.
+    // Global pointer + scroll effects are installed once and cleaned up on unmount.
     Effect::new(move |_| {
         let cursor_cleanup = cursor::init();
         let parallax_cleanup = parallax::init();
+        let progress_cleanup = transitions::init_scroll_progress();
         crate::animations::keep_until_cleanup(move || {
             drop(cursor_cleanup);
             drop(parallax_cleanup);
+            drop(progress_cleanup);
         });
     });
 
@@ -96,7 +102,8 @@ pub fn App() -> impl IntoView {
     Effect::new(move |_| {
         let locked = state.project.get().is_some()
             || state.resume_open.get()
-            || state.playing.get();
+            || state.playing.get()
+            || state.palette.get();
         scroll::set_scroll_locked(locked);
     });
 
@@ -125,15 +132,35 @@ pub fn App() -> impl IntoView {
     view! {
         <div class="app">
             <div class="grain" aria-hidden="true"></div>
+            <div id="scroll-progress" class="scroll-progress" aria-hidden="true">
+                <span id="scroll-progress-bar" class="scroll-progress-bar"></span>
+            </div>
             <div id="cursor" class="cursor" aria-hidden="true">
                 <span id="cursor-label" class="cursor-label"></span>
             </div>
+            <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
+            <div class="page-enter">
             {match route {
                 "home" => view! { <HomeRoute state=state/> }.into_any(),
                 "blog" => view! { <Blog/> }.into_any(),
                 _ => view! { <NotFound/> }.into_any(),
             }}
+            </div>
+
+            <button
+                id="to-top"
+                type="button"
+                class="to-top"
+                aria-label="Back to top"
+                title="Back to top"
+                data-cursor="link"
+                on:click=move |_| scroll::scroll_to_top(true)
+            >
+                <Icon name="arrow-up"/>
+            </button>
+
+            <CommandPalette state=state/>
 
             {move || {
                 if state.playing.get() {

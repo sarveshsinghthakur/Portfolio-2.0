@@ -1,5 +1,7 @@
 pub mod about;
 pub mod achievements;
+pub mod command_palette;
+pub mod constellation;
 pub mod continue_watching;
 pub mod final_cta;
 pub mod footer;
@@ -16,5 +18,4 @@ pub mod project_modal;
 pub mod resume_modal;
 pub mod resume_section;
 pub mod seasons;
-pub mod skills;
 pub mod top_picks;

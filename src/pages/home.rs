@@ -1,5 +1,5 @@
 use crate::animations::scroll;
-use crate::animations::transitions::{init_reveals, init_watch_progress};
+use crate::animations::transitions::{init_counters, init_reveals, init_watch_progress};
 use crate::animations::{set_timeout, window};
 use crate::app::AppState;
 use crate::components::about::About;
@@ -12,7 +12,7 @@ use crate::components::navbar::Navbar;
 use crate::components::originals::Originals;
 use crate::components::resume_section::ResumeSection;
 use crate::components::seasons::Seasons;
-use crate::components::skills::Skills;
+use crate::components::constellation::Skills;
 use crate::components::top_picks::TopPicks;
 use crate::data::viewer_profile;
 use leptos::prelude::*;
@@ -35,6 +35,7 @@ pub fn Home(state: AppState) -> impl IntoView {
             list.clear();
             list.push(init_reveals());
             list.push(init_watch_progress(ids));
+            list.push(init_counters());
         });
     });
     let t3 = trackers.clone();

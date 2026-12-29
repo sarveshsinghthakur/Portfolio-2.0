@@ -153,6 +153,16 @@ pub fn Navbar(state: AppState) -> impl IntoView {
                             })
                             .collect_view()}
                     </div>
+                    <button
+                        type="button"
+                        class="nav-cmd"
+                        aria-label="Open command palette"
+                        title="Search (Ctrl+K)"
+                        on:click=move |_| state.palette.set(true)
+                    >
+                        <Icon name="search"/>
+                        <span class="nav-cmd-kbd">"⌘K"</span>
+                    </button>
                     <button type="button" class="nav-build" on:click=move |_| go("contact")>
                         <Icon name="send"/>
                         "LET'S BUILD"
@@ -268,6 +278,17 @@ pub fn Navbar(state: AppState) -> impl IntoView {
                     <button type="button" class="mobile-nav-link" on:click=move |_| go("contact")>
                         <Icon name="send"/>
                         "Let's Build"
+                    </button>
+                    <button
+                        type="button"
+                        class="mobile-nav-link"
+                        on:click=move |_| {
+                            mobile_nav.set(false);
+                            state.palette.set(true);
+                        }
+                    >
+                        <Icon name="search"/>
+                        "Search"
                     </button>
                     <div class="mobile-nav-socials">
                         {links

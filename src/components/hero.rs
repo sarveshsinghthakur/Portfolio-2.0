@@ -1,6 +1,7 @@
 use crate::animations::particles;
 use crate::animations::scroll;
 use crate::animations::transitions::init_hero_scroll;
+use crate::animations::webgl;
 use crate::app::AppState;
 use crate::components::fx::Magnetic;
 use crate::components::poster::SeriesMark;
@@ -13,9 +14,11 @@ pub fn Hero(state: AppState) -> impl IntoView {
     Effect::new(move |_| {
         let particles_cleanup = particles::init("hero-particles", 40, "255,90,110");
         let scroll_cleanup = init_hero_scroll();
+        let webgl_cleanup = webgl::init_ambient("hero-webgl");
         crate::animations::keep_until_cleanup(move || {
             drop(particles_cleanup);
             drop(scroll_cleanup);
+            drop(webgl_cleanup);
         });
     });
 
@@ -53,6 +56,19 @@ pub fn Hero(state: AppState) -> impl IntoView {
             <div class="hero-atmos" aria-hidden="true">
                 <div class="hero-glow hero-glow-a"></div>
                 <div class="hero-glow hero-glow-b"></div>
+            </div>
+            <div class="hero-webgl-fallback" aria-hidden="true"></div>
+            <canvas id="hero-webgl" class="hero-webgl" aria-hidden="true"></canvas>
+            <div class="hero-spotlight" aria-hidden="true"></div>
+            <div class="hero-objects" aria-hidden="true">
+                <span class="h-obj h-orb"></span>
+                <span class="h-obj h-ring h-ring-a"></span>
+                <span class="h-obj h-ring h-ring-b"></span>
+                <span class="h-obj h-cube">
+                    <i class="f1"></i><i class="f2"></i><i class="f3"></i>
+                    <i class="f4"></i><i class="f5"></i><i class="f6"></i>
+                </span>
+                <span class="h-obj h-panel"></span>
             </div>
             <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
             <div class="hero-streaks" aria-hidden="true">
@@ -103,8 +119,21 @@ pub fn Hero(state: AppState) -> impl IntoView {
                 <div class="hero-mark stagger-item" style="--i:0">
                     <SeriesMark/>
                 </div>
-                <h1 class="hero-name stagger-item" style="--i:1">
-                    <span class="shimmer-text">{profile.first_name.clone()}</span>
+                <h1 class="hero-name stagger-item" style="--i:1" aria-label=profile.first_name.clone()>
+                    <span class="shimmer-text hero-name-letters" aria-hidden="true">
+                        {profile
+                            .first_name
+                            .chars()
+                            .enumerate()
+                            .map(|(i, ch)| {
+                                view! {
+                                    <span class="hero-letter" style=format!("--ci:{i}")>
+                                        {if ch == ' ' { "\u{00a0}".to_string() } else { ch.to_string() }}
+                                    </span>
+                                }
+                            })
+                            .collect_view()}
+                    </span>
                 </h1>
                 <p class="hero-series-tag stagger-item" style="--i:2">
                     {profile.series_tag.clone()}
@@ -187,6 +216,16 @@ pub fn Hero(state: AppState) -> impl IntoView {
                 </div>
             </div>
 
+            <button
+                type="button"
+                class="hero-scroll"
+                aria-label="Scroll to explore"
+                on:click=move |_| scroll::scroll_to_id("about", -64.0, true)
+            >
+                <span class="hero-scroll-label">"SCROLL"</span>
+                <span class="hero-scroll-line" aria-hidden="true"></span>
+                <span class="hero-scroll-icon"><Icon name="chevron-down"/></span>
+            </button>
             <div class="hero-blackout" aria-hidden="true"></div>
         </section>
     }

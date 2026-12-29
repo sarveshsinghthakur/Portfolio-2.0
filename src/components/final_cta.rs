@@ -1,5 +1,5 @@
 use crate::animations::particles;
-use crate::animations::scroll;
+use crate::animations::{scroll, window};
 use crate::app::AppState;
 use crate::components::fx::Magnetic;
 use crate::components::poster::SeriesMark;
@@ -7,7 +7,7 @@ use crate::data::{classic, series, WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT};
 use crate::icons::{social_icon, Icon};
 use gloo_net::http::Request;
 use leptos::prelude::*;
-use wasm_bindgen_futures::spawn_local;
+use wasm_bindgen_futures::{spawn_local, JsFuture};
 
 /// Final CTA ("TO BE CONTINUED…") plus the preserved contact section
 /// (Web3Forms submission, contact cards, socials) and footer.
@@ -81,6 +81,21 @@ pub fn FinalCta(state: AppState) -> impl IntoView {
                 _ => status.set("error"),
             }
             submitting.set(false);
+        });
+    };
+
+    // Copy the real email address to the clipboard and confirm with a toast.
+    let email_copy = info.email.clone();
+    let copy_email = move |_| {
+        let clipboard = window().navigator().clipboard();
+        let promise = clipboard.write_text(&email_copy);
+        spawn_local(async move {
+            match JsFuture::from(promise).await {
+                Ok(_) => state.toast.set(Some("Email copied to clipboard".into())),
+                Err(_) => state
+                    .toast
+                    .set(Some("Could not copy automatically — select the address instead".into())),
+            }
         });
     };
 
@@ -172,6 +187,16 @@ pub fn FinalCta(state: AppState) -> impl IntoView {
                                 <p class="contact-mini-label">"Email"</p>
                                 <a href=format!("mailto:{}", info.email)>{info.email.clone()}</a>
                             </div>
+                            <button
+                                type="button"
+                                class="copy-email"
+                                aria-label="Copy email address"
+                                title="Copy email address"
+                                data-cursor="link"
+                                on:click=copy_email
+                            >
+                                <Icon name="copy"/>
+                            </button>
                         </article>
                         <article class="contact-mini">
                             <span class="contact-mini-icon"><Icon name="phone"/></span>
@@ -280,7 +305,9 @@ pub fn FinalCta(state: AppState) -> impl IntoView {
                         <button
                             type="submit"
                             class="contact-submit"
+                            class:loading=move || submitting.get()
                             prop:disabled=move || submitting.get()
+                            aria-busy=move || if submitting.get() { "true" } else { "false" }
                         >
                             <Icon name="send"/>
                             {move || if submitting.get() { "Sending..." } else { "Send Message" }}

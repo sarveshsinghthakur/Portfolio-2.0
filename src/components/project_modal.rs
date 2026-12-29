@@ -18,12 +18,30 @@ pub fn ProjectModal(state: AppState, index: usize) -> impl IntoView {
     Effect::new(move |_| {
         set_timeout(40, move || focus_id("project-close"));
         let guard = listen_window("keydown", move |ev| {
-            if key_of(&ev) == "Escape" {
-                state.project.set(None);
+            match key_of(&ev).as_str() {
+                "Escape" => state.project.set(None),
+                "ArrowLeft" => {
+                    ev.prevent_default();
+                    let prev = (index + total - 1) % total;
+                    state.project.set(Some(prev));
+                }
+                "ArrowRight" => {
+                    ev.prevent_default();
+                    let next = (index + 1) % total;
+                    state.project.set(Some(next));
+                }
+                _ => {}
             }
         });
         crate::animations::keep_until_cleanup(move || drop(guard));
     });
+
+    let prev_idx = (index + total - 1) % total;
+    let next_idx = (index + 1) % total;
+    let prev_title = s.projects[prev_idx].title.clone();
+    let next_title = s.projects[next_idx].title.clone();
+    let prev_aria = format!("Previous project: {prev_title}");
+    let next_aria = format!("Next project: {next_title}");
 
     // Reset modal scroll when switching to another project.
     Effect::new(move |_| {
@@ -74,6 +92,34 @@ pub fn ProjectModal(state: AppState, index: usize) -> impl IntoView {
                     </div>
 
                     <div class="modal-body">
+                        <div class="modal-nav">
+                            <button
+                                type="button"
+                                class="modal-nav-btn modal-nav-prev"
+                                aria-label=prev_aria
+                                data-cursor="link"
+                                on:click=move |_| state.project.set(Some(prev_idx))
+                            >
+                                <span class="modal-nav-icon"><Icon name="arrow-left"/></span>
+                                <span class="modal-nav-copy">
+                                    <span class="modal-nav-kicker">"PREVIOUS"</span>
+                                    <span class="modal-nav-title">{prev_title}</span>
+                                </span>
+                            </button>
+                            <button
+                                type="button"
+                                class="modal-nav-btn modal-nav-next"
+                                aria-label=next_aria
+                                data-cursor="link"
+                                on:click=move |_| state.project.set(Some(next_idx))
+                            >
+                                <span class="modal-nav-copy">
+                                    <span class="modal-nav-kicker">"NEXT"</span>
+                                    <span class="modal-nav-title">{next_title}</span>
+                                </span>
+                                <span class="modal-nav-icon"><Icon name="arrow-right"/></span>
+                            </button>
+                        </div>
                         <div class="modal-meta">
                             <span class="modal-year"><Icon name="calendar-days"/>{project.year.clone()}</span>
                             <span class="modal-dot"></span>

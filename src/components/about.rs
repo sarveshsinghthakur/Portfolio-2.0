@@ -90,6 +90,9 @@ pub fn About() -> impl IntoView {
                             <span class="about-season"><Icon name="clapperboard"/>"S01–S05"</span>
                         </div>
                     </div>
+                    <span class="about-float about-float-1 glass"><Icon name="code-xml"/>"Python"</span>
+                    <span class="about-float about-float-2 glass"><Icon name="zap"/>"FastAPI"</span>
+                    <span class="about-float about-float-3 glass"><Icon name="layers"/>"React"</span>
                 </Tilt>
             </div>
 
