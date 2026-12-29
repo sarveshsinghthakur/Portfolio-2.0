@@ -35,7 +35,7 @@ export type LeetCodeSnapshot = {
 export const leetcodeSnapshot: LeetCodeSnapshot = {
   "username": "sarvesh8882589477",
   "name": "Sarvesh Singh",
-  "ranking": "157,993",
+  "ranking": "156,987",
   "solved": 590,
   "totalSubmissions": 1031,
   "easy": 269,
@@ -87,6 +87,6 @@ export const leetcodeSnapshot: LeetCodeSnapshot = {
       "solved": 80
     }
   ],
-  "lastSyncedIso": "2026-12-29T07:57:58.075Z",
-  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 29, 2026, 7:57 AM UTC"
+  "lastSyncedIso": "2026-12-29T16:25:04.484Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 29, 2026, 4:25 PM UTC"
 };
