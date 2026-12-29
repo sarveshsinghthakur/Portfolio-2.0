@@ -1,0 +1,65 @@
+{
+  "username": "sarvesh8882589477",
+  "name": "Sarvesh Singh",
+  "ranking": "157,993",
+  "solved": 590,
+  "totalSubmissions": 1031,
+  "easy": 269,
+  "medium": 285,
+  "hard": 36,
+  "totalBadges": 7,
+  "currentBadge": "365 Days Badge",
+  "avatar": "https://assets.leetcode.com/users/sarvesh8882589477/avatar_1782416652.png",
+  "about": "Full-Stack Software Engineer & Data Scientist",
+  "school": "Dcrust university",
+  "country": "India",
+  "languages": [
+    {
+      "name": "Python3",
+      "solved": 485
+    },
+    {
+      "name": "C++",
+      "solved": 131
+    },
+    {
+      "name": "MySQL",
+      "solved": 6
+    },
+    {
+      "name": "JavaScript",
+      "solved": 6
+    }
+  ],
+  "strongTopics": [
+    {
+      "name": "Array",
+      "solved": 352
+    },
+    {
+      "name": "String",
+      "solved": 144
+    },
+    {
+      "name": "Hash Table",
+      "solved": 128
+    },
+    {
+      "name": "Math",
+      "solved": 120
+    },
+    {
+      "name": "Sorting",
+      "solved": 80
+    }
+  ],
+  "lastSyncedIso": "2026-12-29T07:57:58.075Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 29, 2026, 7:57 AM UTC",
+  "focusTags": [
+    "Full Stack",
+    "Frontend",
+    "RAG",
+    "Data Scientist",
+    "Agentic AI"
+  ]
+}
