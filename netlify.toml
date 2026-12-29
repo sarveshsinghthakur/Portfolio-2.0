@@ -1,0 +1,42 @@
+# Netlify build configuration for the Rust + Leptos + WebAssembly frontend.
+# The site is a pure static SPA: Trunk compiles the crate to WASM and emits
+# the publishable site into dist/.
+
+[build]
+  command = "bash scripts/netlify-build.sh"
+  publish = "dist"
+
+[build.environment]
+  # Reproducible toolchain: the repo pins Trunk in scripts/netlify-build.sh
+  # and Rust stable via rust-toolchain.toml.
+  RUST_BACKTRACE = "1"
+
+# SPA fallback for client-side routes (/blog, unknown paths). Real files
+# (wasm, js, css, pdf, images) are always served first by Netlify, so this
+# never shadows an actual asset.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Long-lived caching for Trunk's content-hashed build artifacts.
+[[headers]]
+  for = "/*.wasm"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/portfolio-*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/main-*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
