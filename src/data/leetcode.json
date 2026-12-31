@@ -1,7 +1,7 @@
 {
   "username": "sarvesh8882589477",
   "name": "Sarvesh Singh",
-  "ranking": "157,089",
+  "ranking": "157,194",
   "solved": 590,
   "totalSubmissions": 1031,
   "easy": 269,
@@ -53,8 +53,8 @@
       "solved": 80
     }
   ],
-  "lastSyncedIso": "2026-12-31T07:50:15.010Z",
-  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 31, 2026, 7:50 AM UTC",
+  "lastSyncedIso": "2026-12-31T16:08:08.680Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Dec 31, 2026, 4:08 PM UTC",
   "focusTags": [
     "Full Stack",
     "Frontend",
