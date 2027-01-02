@@ -1,10 +1,10 @@
 {
   "username": "sarvesh8882589477",
   "name": "Sarvesh Singh",
-  "ranking": "157,266",
-  "solved": 590,
-  "totalSubmissions": 1031,
-  "easy": 269,
+  "ranking": "156,772",
+  "solved": 591,
+  "totalSubmissions": 1032,
+  "easy": 270,
   "medium": 285,
   "hard": 36,
   "totalBadges": 7,
@@ -16,7 +16,7 @@
   "languages": [
     {
       "name": "Python3",
-      "solved": 485
+      "solved": 486
     },
     {
       "name": "C++",
@@ -53,8 +53,8 @@
       "solved": 80
     }
   ],
-  "lastSyncedIso": "2027-01-02T08:55:04.505Z",
-  "lastSyncedLabel": "Auto-synced from LeetCode - Jan 2, 2027, 8:55 AM UTC",
+  "lastSyncedIso": "2027-01-02T16:03:02.881Z",
+  "lastSyncedLabel": "Auto-synced from LeetCode - Jan 2, 2027, 4:03 PM UTC",
   "focusTags": [
     "Full Stack",
     "Frontend",
